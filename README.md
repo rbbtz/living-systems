@@ -14,7 +14,7 @@ Nine small studies in computational design and ecology. Each one builds a simple
 |---|---|---|
 | [Where water wants to go](https://rbbtz.github.io/living-systems/studies/water-path.html) | Where should six rain basins go? | In the right places they hold 38% of the runoff. Spaced evenly they hold 2% |
 | [One bridge, where?](https://rbbtz.github.io/living-systems/studies/wildlife-crossing.html) | Where does one wildlife bridge help most? | The best spot takes 59% less effort to cross than the worst |
-| [How wide is wide enough?](https://rbbtz.github.io/living-systems/studies/fire-break.html) | How wide should a firebreak be? | At 40 m, fire still reached homes in 63% of severe wind runs |
+| [How wide is wide enough?](https://rbbtz.github.io/living-systems/studies/fire-break.html) | How wide should a firebreak be? | At 40 m, fire still reached homes in 63% of runs with moderate wind |
 | [Only where it is needed](https://rbbtz.github.io/living-systems/studies/only-where-needed.html) | How much material can a part lose? | 35% of the material keeps 42% of the stiffness |
 | [Knit to shape](https://rbbtz.github.io/living-systems/studies/knit-to-shape.html) | How does a shape become knitting instructions? | Rows, stitches and shaping from a few measurements |
 | [A skin that opens where it is hot](https://rbbtz.github.io/living-systems/studies/skin-that-breathes.html) | Can one rule vary a surface? | A grown pattern with wider openings on the hot side |
