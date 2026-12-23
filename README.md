@@ -4,7 +4,7 @@
 
 [Open the live page](https://rbbtz.github.io/living-systems/)
 
-![Gallery of nine studies](docs/screenshot.png)
+![Nine studies, each in the colors of its own material](docs/screenshot.png)
 
 Nine small studies in computational design and ecology. Each one builds a simple model, draws it and lets you push on the answer. The landscapes are invented, and every page states its assumptions.
 
@@ -35,6 +35,22 @@ A search will satisfy the score you wrote, including the parts you got wrong. Th
 - **Sun:** solar position every 15 minutes at 40.66 degrees north
 
 All nine models are plain functions in [`src/models.js`](src/models.js), and each has tests.
+
+## How the design works
+
+Each study takes its look from its subject:
+
+- **Water** sits on contour lines from a survey map
+- **Wildlife crossing** is a green highway sign
+- **Fire** is charcoal and ember
+- **Material** is an x-ray
+- **Knitting** has a striped cuff
+- **Skin** is soft and rounded
+- **Planting** has tree rings
+- **Sun** changes color with the time of day
+- **Loophole** is a planting ledger
+
+Underneath, all nine run on one page builder in [`src/study.js`](src/study.js). It gives every study the same tools: starting points, a tray for comparing results, a link that holds the settings and a saved picture. Most can also be played or edited by hand. You can let it rain, light one fire, walk a deer across the bridge or plant the trees yourself.
 
 ## Limits
 
