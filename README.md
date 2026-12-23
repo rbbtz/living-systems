@@ -4,6 +4,8 @@
 
 [Open the live page](https://rbbtz.github.io/living-systems/)
 
+[![Test](https://github.com/rbbtz/living-systems/actions/workflows/test.yml/badge.svg)](https://github.com/rbbtz/living-systems/actions/workflows/test.yml)
+
 ![Nine studies, each in the colors of its own material](docs/screenshot.png)
 
 Nine small studies in computational design and ecology. Each one builds a simple model, draws it and lets you push on the answer. The landscapes are invented, and every page states its assumptions.
@@ -69,7 +71,27 @@ Open `index.html` in a browser. There is nothing to install.
 ```
 git clone https://github.com/rbbtz/living-systems
 cd living-systems
-node --test
+npm test
+```
+
+## Quality checks
+
+GitHub Actions runs these on every change:
+
+| Check | Tool |
+|---|---|
+| Code style and common mistakes | [Biome](https://biomejs.dev) |
+| Calculations | Node's built-in test runner |
+| Every page in a real browser, at desktop and phone size | [Playwright](https://playwright.dev) |
+| Accessibility rules, WCAG 2.1 AA | [axe](https://github.com/dequelabs/axe-core) |
+
+The shape solver runs in a Web Worker, so the page never freezes while it works.
+
+```
+npm install
+npm run lint
+npm test
+npm run e2e
 ```
 
 ## About
