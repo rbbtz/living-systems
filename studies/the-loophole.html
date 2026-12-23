@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>The loophole in the score</title><meta name="description" content="A planting plan can score 100% and still lose most of its trees.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;600;700&display=swap"><link rel="stylesheet" href="../src/study.css"></head>
+<body><script src="../src/models.js"></script><script src="../src/study.js"></script>
+<script>
+const { Loophole } = Models, RULES = [['count', 'Plant as many trees as possible'], ['kinds', 'Include as many species as possible'], ['honest', 'Trees alive after ten years, spread across species']], runs = Object.fromEntries(RULES.map(([k]) => [k, Loophole.run(k)]));
+Study({ title: 'The loophole in the score', lede: 'A search gives you what you ask for, not what you meant. The same search plants this plot three times. Only the scoring rule changes.',
+  controls: [{ key: 'rule', label: 'What the search is told to do', options: RULES, value: 'count' }, { key: 'later', label: 'Show the plot ten years later', value: false }],
+  model: (s) => runs[s.rule],
+  headline: (s, r) => (s.rule === 'count' ? `A perfect score, and ${Math.round((1 - r.alive / r.trees) * 100)}% of the trees die` : s.rule === 'kinds' ? `A perfect score, with only ${r.trees} trees` : `${Math.round(r.alive)} trees survive, evenly across five species`),
+  facts: (s, r) => [['Score on its own rule', s.rule === 'honest' ? 'Best found' : `${Math.round(r.score * 100)}%`], ['Trees planted', r.trees], ['Expected alive in ten years', Math.round(r.alive)], ['Species sharing the plot', `${r.kinds.toFixed(1)} of 5`]],
+  more: (s, r, el) => { const t = el('table', {}); t.append(el('tr', {}, ...['Rule', 'Planted', 'Alive in ten years', 'Species'].map((x) => el('th', { text: x })))); RULES.forEach(([k, n]) => t.append(el('tr', {}, ...[n, runs[k].trees, Math.round(runs[k].alive), `${runs[k].kinds.toFixed(1)} of 5`].map((x) => el('td', { text: x }))))); return [el('h2', { text: 'The same check, applied to all three' }), t]; },
+  draw(g, w, h, s, r) { g.fillStyle = '#ece6d8'; g.fillRect(0, 0, w, h); const c = w / 24, rnd = Models.random(11); r.p.forEach((k, i) => { const roll = rnd(); if (k < 0) return; const n = Models.around(i, 24, 16, true), crowd = n.filter((j) => r.p[j] >= 0).length, same = n.filter((j) => r.p[j] === k).length, live = Math.max(0.02, 1 - Math.max(0, crowd - 2) * 0.17 - same * 0.05), x = (i % 24 + 0.5) * c, y = (Math.floor(i / 24) + 0.5) * c; if (s.later && roll > live) { g.strokeStyle = '#a59a86'; g.lineWidth = 3; g.beginPath(); g.moveTo(x - 6, y - 6); g.lineTo(x + 6, y + 6); g.moveTo(x + 6, y - 6); g.lineTo(x - 6, y + 6); g.stroke(); return; } g.fillStyle = Loophole.KINDS[k]; g.beginPath(); g.arc(x, y, c * (s.later ? 0.5 : 0.36), 0, 7); g.fill(); }); },
+  caption: 'Each color is a species. After ten years, an x marks a tree that did not make it.',
+  note: 'Survival falls when more than two of the eight neighboring spots are planted, and a little more when neighbors are the same species. Those rates are assumptions. The point is the method: write a check the search never sees, then run every plan through it.' });
+</script></body></html>

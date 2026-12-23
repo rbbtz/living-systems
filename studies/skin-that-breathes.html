@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>A skin that opens where it is hot</title><meta name="description" content="One rule grows a pattern that opens wider on the hot side.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;600;700&display=swap"><link rel="stylesheet" href="../src/study.css"></head>
+<body><script src="../src/models.js"></script><script src="../src/study.js"></script>
+<script>
+const { Skin } = Models;
+Study({ title: 'A skin that opens where it is hot', width: 1200, height: 800, lede: 'Two chemicals react, spread and settle into a pattern, the way spots form on an animal. Here heat changes the recipe, so one rule makes a different texture in every place.',
+  controls: [{ key: 'side', label: 'Hot side', options: [['right', 'Right'], ['left', 'Left'], ['none', 'Even heat']], value: 'right' }, { key: 'contrast', label: 'Difference in heat', min: 0, max: 100, step: 10, value: 100, show: (v) => `${v}%` }, { key: 'seed', label: 'Starting point', min: 1, max: 20, value: 3 }],
+  model: (s, r) => r || Skin.start(s.seed), step(s, m) { Skin.step(m, s.side, s.contrast / 100, 24); return m.t < 6000; },
+  headline(s, m) { const a = Skin.open(m, 0, 0.25), b = Skin.open(m, 0.75, 1), hot = s.side === 'left' ? a : b, cool = s.side === 'left' ? b : a; return m.t < 1500 ? 'The pattern is still spreading' : s.side === 'none' || s.contrast === 0 ? `${Math.round(Skin.open(m, 0, 1) * 100)}% open, about the same everywhere` : `${Math.round(hot * 100)}% open on the hot side, ${Math.round(cool * 100)}% on the cool side`; },
+  facts: (s, m) => [['Open overall', `${Math.round(Skin.open(m, 0, 1) * 100)}%`], ['Steps', m.t.toLocaleString('en-US')]],
+  buttons: [{ text: 'Save the pattern (PNG)', run(s, m, page) { const a = document.createElement('a'); a.href = page.canvas.toDataURL(); a.download = 'skin.png'; a.click(); } }],
+  draw(g, w, h, s, m) { const t = document.createElement('canvas'); t.width = m.w; t.height = m.h; const c = t.getContext('2d'), d = c.createImageData(m.w, m.h); for (let i = 0; i < m.b.length; i++) { const v = Math.min(1, Math.max(0, (m.b[i] - 0.08) / 0.2)), heat = Skin.heat(i % m.w, m.w, s.side); const skin = [238, 229, 214], hole = [70 + 130 * heat, 40 + 40 * heat, 60 - 20 * heat]; for (let k = 0; k < 3; k++) d.data[i * 4 + k] = skin[k] * (1 - v) + hole[k] * v; d.data[i * 4 + 3] = 255; } c.putImageData(d, 0, 0); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(t, 0, 0, w, h); },
+  caption: 'Dark areas are openings. The saved picture can guide a laser cutter or a knit pattern with holes.',
+  note: 'The Gray-Scott model (1984) of two reacting chemicals, following Alan Turing\'s idea from 1952 about how living patterns form. The link between heat and openness is a design choice here, not a measured material.' });
+</script></body></html>
