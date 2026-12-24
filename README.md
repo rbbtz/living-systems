@@ -6,7 +6,7 @@
 
 [![Test](https://github.com/rbbtz/living-systems/actions/workflows/test.yml/badge.svg)](https://github.com/rbbtz/living-systems/actions/workflows/test.yml)
 
-![Nine studies, each in the colors of its own material](docs/screenshot.png)
+![Nine studies as a set of flat color covers](docs/screenshot.png)
 
 Nine small studies in computational design and ecology. Each one builds a simple model, draws it and lets you push on the answer. The landscapes are invented, and every page states its assumptions.
 
@@ -40,19 +40,7 @@ All nine models are plain functions in [`src/models.js`](src/models.js), and eac
 
 ## How the design works
 
-Each study takes its look from its subject:
-
-- **Water** sits on contour lines from a survey map
-- **Wildlife crossing** is a green highway sign
-- **Fire** is charcoal and ember
-- **Material** is an x-ray
-- **Knitting** has a striped cuff
-- **Skin** is soft and rounded
-- **Planting** has tree rings
-- **Sun** changes color with the time of day
-- **Loophole** is a planting ledger
-
-Underneath, all nine run on one page builder in [`src/study.js`](src/study.js). It gives every study the same tools: starting points, a tray for comparing results, a link that holds the settings and a saved picture. Most can also be played or edited by hand. You can let it rain, light one fire, walk a deer across the bridge or plant the trees yourself.
+The nine studies are a set of flat covers. Each has a ground color, one form cut from a circle or a square, and the same typeface, Familjen Grotesk. Smooth color ramps became flat steps, so a slope or a fire risk reads as a few clear levels. The sun study changes its ground color with the time of day.
 
 ## Limits
 
