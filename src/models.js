@@ -584,10 +584,10 @@
   /* 7. Years: four layers of planting share light and space. Taller layers shade the ones below. */
   const Years = {
     LAYERS: [
-      ['Meadow', '#dcb84a', 1.4, 0.25],
-      ['Shrubs', '#94ad55', 0.55, 0.5],
-      ['Fast trees', '#5d9a6b', 0.34, 0.45],
-      ['Slow trees', '#1f5f45', 0.15, 1],
+      ['Meadow', '#ffd21f', 1.4, 0.25],
+      ['Shrubs', '#9be15d', 0.55, 0.5],
+      ['Fast trees', '#19b36b', 0.34, 0.45],
+      ['Slow trees', '#075c3b', 0.15, 1],
     ], // growth per year, how well it bears shade
     run({ mix, years = 60, thin = false }) {
       let c = mix.map((m) => m * 0.12);
@@ -704,7 +704,7 @@
   const Loophole = {
     W: 24,
     H: 16,
-    KINDS: ['#3f7a4d', '#c98a2b', '#8a5aa8', '#c4563a', '#3b7fa5'],
+    KINDS: ['#0b8449', '#ff8a1f', '#4a1fd6', '#e3202b', '#111111'],
     survive(p) {
       let alive = 0,
         trees = 0;
