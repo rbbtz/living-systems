@@ -3,7 +3,7 @@ const { Crossing } = Models,
   start = Crossing.scan(land),
   best = start.slice(2, 38).reduce((b, c, i, a) => (c < a[b] ? i : b), 0) + 2,
   none = Crossing.route(land, null).cost,
-  COLORS = { forest: '#3f7a4d', scrub: '#a3b56b', farm: '#ead9a0', road: '#4a4e55' };
+  COLORS = { forest: '#0b8449', scrub: '#8fdc7a', farm: '#ffe14d', road: '#111111' };
 const memo = {},
   scanFor = (w) => (memo[w] = memo[w] || Crossing.scan(land, w)),
   bestIn = (sc) => sc.slice(2, 38).reduce((b, c, i, a) => (c < a[b] ? i : b), 0) + 2;
@@ -60,8 +60,8 @@ Study({
         hop = Math.abs(Math.sin(k * 1.6)) * 9;
       g.save();
       g.translate(x, y - 26 - hop);
-      g.fillStyle = '#1b1b1b';
-      g.strokeStyle = '#ffd23c';
+      g.fillStyle = '#111111';
+      g.strokeStyle = '#ffffff';
       g.lineWidth = 3;
       g.beginPath();
       g.ellipse(0, 0, 25, 11, -0.1, 0, 7);
@@ -78,7 +78,7 @@ Study({
       g.lineTo(24, 27);
       g.lineTo(21, 3);
       g.fill();
-      g.strokeStyle = '#1b1b1b';
+      g.strokeStyle = '#111111';
       g.lineWidth = 4;
       g.beginPath();
       g.moveTo(33, -26);
@@ -105,7 +105,7 @@ Study({
       g.fillStyle = COLORS[k];
       g.fillRect((i % 60) * c, Math.floor(i / 60) * c, c + 1, c + 1);
     });
-    g.strokeStyle = '#f5d44c';
+    g.strokeStyle = '#ffffff';
     g.setLineDash([16, 14]);
     g.lineWidth = 3;
     g.beginPath();
@@ -113,14 +113,14 @@ Study({
     g.lineTo(31 * c, h);
     g.stroke();
     g.setLineDash([]);
-    g.fillStyle = '#6fae6a';
+    g.fillStyle = '#4ac27f';
     g.fillRect(29.4 * c, (s.row - (s.wide - 1) / 2) * c, 3.2 * c, s.wide * c);
     g.strokeStyle = '#fff';
     g.lineWidth = 4;
     g.strokeRect(29.4 * c, (s.row - (s.wide - 1) / 2) * c, 3.2 * c, s.wide * c);
     for (const [col, lw] of [
       ['#fff', 13],
-      ['#d8590f', 7],
+      ['#e3202b', 7],
     ]) {
       g.strokeStyle = col;
       g.lineWidth = lw;
@@ -136,7 +136,7 @@ Study({
     g.fillRect(w - 170, 0, 170, h);
     r.sc.forEach((v, y) => {
       if (y < 2 || y > 37) return;
-      g.fillStyle = y === s.row ? '#d8590f' : y === r.b ? '#0f6a56' : '#8d949b';
+      g.fillStyle = y === s.row ? '#e3202b' : y === r.b ? '#111111' : '#111111';
       g.fillRect(w - 160, y * c + 3, 150 * (v / top), c - 6);
     });
   },

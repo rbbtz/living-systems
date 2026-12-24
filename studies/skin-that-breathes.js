@@ -112,10 +112,10 @@ Study({
     const c = t.getContext('2d'),
       d = c.createImageData(m.w, m.h);
     for (let i = 0; i < m.b.length; i++) {
-      const v = Math.min(1, Math.max(0, (m.b[i] - 0.08) / 0.2)),
+      const v = Math.min(1, Math.max(0, (m.b[i] - 0.16) / 0.06)),
         heat = typeof m.field === 'string' ? Skin.heat(i % m.w, m.w, m.field) : m.field[i];
-      const skin = [255, 236, 226],
-        hole = [70 + 140 * heat, 32 + 26 * heat, 62 - 6 * heat];
+      const skin = [255, 208, 220],
+        hole = [23 + 204 * heat, 2 + 18 * heat, 3 + 34 * heat];
       for (let k = 0; k < 3; k++) d.data[i * 4 + k] = skin[k] * (1 - v) + hole[k] * v;
       d.data[i * 4 + 3] = 255;
     }
@@ -125,7 +125,7 @@ Study({
     g.drawImage(t, 0, 0, w, h);
     if (s.side === 'spots')
       s.spots.forEach(([x, y]) => {
-        g.strokeStyle = '#96283d';
+        g.strokeStyle = '#170203';
         g.lineWidth = 5;
         g.beginPath();
         g.arc(x * w, y * h, 22, 0, 7);

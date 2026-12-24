@@ -115,9 +115,9 @@ Study({
     const c = w / 60;
     land.z.forEach((z, i) => {
       const t = (z - lo) / (hi - lo),
-        e = i % 60 ? land.z[i - 1] - z : 0,
-        l = 72 + t * 20 - e * 16;
-      g.fillStyle = `hsl(${70 + 50 * (1 - t)} 24% ${l}%)`;
+        // Flat steps of height, like the layers of a cut paper model.
+        step = Math.min(5, Math.floor(t * 6));
+      g.fillStyle = ['#7ccf9a', '#9fdfb0', '#c0ecc6', '#dcf5da', '#eefaea', '#ffffff'][step];
       g.fillRect((i % 60) * c, Math.floor(i / 60) * c, c + 1, c + 1);
     });
     const top = Math.max(...r.q, 1);
@@ -125,7 +125,7 @@ Study({
     r.q.forEach((q, i) => {
       const d = land.down[i];
       if (d < 0 || q < top * 0.004) return;
-      g.strokeStyle = `rgba(20,92,150,${0.25 + 0.75 * Math.sqrt(q / top)})`;
+      g.strokeStyle = `rgba(31,63,224,${0.3 + 0.7 * Math.sqrt(q / top)})`;
       g.lineWidth = 1 + 13 * Math.sqrt(q / top);
       g.beginPath();
       g.moveTo(((i % 60) + 0.5) * c, (Math.floor(i / 60) + 0.5) * c);
@@ -133,7 +133,7 @@ Study({
       g.stroke();
     });
     r.b.forEach((i) => {
-      g.fillStyle = '#0c3f6b';
+      g.fillStyle = '#e3202b';
       g.strokeStyle = '#fff';
       g.lineWidth = 4;
       g.beginPath();
@@ -142,6 +142,6 @@ Study({
       g.stroke();
     });
   },
-  caption: 'Blue lines are runoff, wider where more water passes. Dark circles are basins, 15 m across.',
+  caption: 'Blue lines are runoff, wider where more water passes. Red circles are basins, 15 m across.',
   note: 'The land is invented and covers 300 by 200 m. Each cell drains to its lowest neighbor, the D8 method used in terrain analysis. The search adds one basin at a time, so its answer is good and not guaranteed to be the best possible.',
 });

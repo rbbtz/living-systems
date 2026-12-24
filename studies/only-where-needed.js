@@ -107,7 +107,7 @@ Study({
     },
   ],
   draw(g, w, h, s, m) {
-    g.fillStyle = '#0c1a26';
+    g.fillStyle = '#0a2bff';
     g.fillRect(0, 0, w, h);
     const c = Math.min((w - 120) / m.nx, (h - 60) / m.ny),
       X = (w - c * m.nx) / 2,
@@ -128,10 +128,10 @@ Study({
             at(a, b + 1) * (1 - p) * r +
             at(a + 1, b + 1) * p * r;
         if (d < 0.08) continue;
-        g.fillStyle = `rgba(214,240,250,${Math.min(1, d * 1.15)})`;
+        g.fillStyle = `rgba(255,255,255,${Math.min(1, d * 1.15)})`;
         g.fillRect(X + (x * c) / q, Y + (y * c) / q, c / q + 0.7, c / q + 0.7);
       }
-    g.fillStyle = g.strokeStyle = '#ffb347';
+    g.fillStyle = g.strokeStyle = '#ffe600';
     g.lineWidth = 4;
     const arrow = (x, y) => {
       g.beginPath();
@@ -147,10 +147,10 @@ Study({
     if (m.deck) for (let k = 0; k <= 6; k++) arrow(X + (k / 6) * c * m.nx, Y);
     else {
       arrow(X + c * m.nx, Y + (s.load / 100) * c * m.ny);
-      g.fillStyle = '#5f7d8e';
+      g.fillStyle = '#ffe600';
       g.fillRect(X - 14, Y, 14, c * m.ny);
     }
   },
-  caption: 'Orange arrows show the load. Brighter areas are solid, as on an x-ray.',
+  caption: 'Yellow arrows show the load. Brighter areas are solid, as on an x-ray.',
   note: "This is topology optimization by the SIMP method, following Ole Sigmund's 99-line code (2001). It solves the forces on 1,716 elements every round, in the browser. It ignores buckling, fatigue and how the part would be made.",
 });

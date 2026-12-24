@@ -11,9 +11,9 @@ function wood(g, w, base, c, year) {
   for (let i = 0; i < Math.round(c[3] * 26); i++) {
     const x = put(i, 3),
       H = 30 + 235 * age(26) * (0.8 + noise(i, 9) * 0.3);
-    g.fillStyle = '#5b4636';
+    g.fillStyle = '#111111';
     g.fillRect(x - 3, base - H * 0.6, 6, H * 0.6);
-    g.fillStyle = i % 2 ? '#1f5f45' : '#2a6e50';
+    g.fillStyle = i % 2 ? '#075c3b' : '#0b8449';
     g.beginPath();
     g.ellipse(x, base - H * 0.68, H * 0.23, H * 0.33, 0, 0, 7);
     g.fill();
@@ -21,9 +21,9 @@ function wood(g, w, base, c, year) {
   for (let i = 0; i < Math.round(c[2] * 26); i++) {
     const x = put(i, 2),
       H = 26 + 190 * age(9) * (0.8 + noise(i, 8) * 0.3);
-    g.fillStyle = '#8a7a63';
+    g.fillStyle = '#111111';
     g.fillRect(x - 2, base - H * 0.6, 4, H * 0.6);
-    g.fillStyle = i % 2 ? '#5d9a6b' : '#6da878';
+    g.fillStyle = i % 2 ? '#19b36b' : '#19b36b';
     g.beginPath();
     g.moveTo(x, base - H);
     g.lineTo(x + H * 0.17, base - H * 0.24);
@@ -33,12 +33,12 @@ function wood(g, w, base, c, year) {
   for (let i = 0; i < Math.round(c[1] * 60); i++) {
     const x = put(i, 1),
       r = 9 + 15 * age(4);
-    g.fillStyle = i % 2 ? '#94ad55' : '#839c46';
+    g.fillStyle = i % 2 ? '#9be15d' : '#7ccf3f';
     g.beginPath();
     g.arc(x, base - r * 0.7, r, 0, 7);
     g.fill();
   }
-  g.strokeStyle = '#c79d2c';
+  g.strokeStyle = '#ffd21f';
   g.lineWidth = 2;
   for (let i = 0; i < Math.round(c[0] * 420); i++) {
     const x = put(i, 0);
@@ -90,10 +90,10 @@ Study({
         ],
   draw(g, w, H0, s, r) {
     const h = H0 - 330;
-    g.fillStyle = '#eaf3f5';
+    g.fillStyle = '#ffffff';
     g.fillRect(0, 0, w, 330);
     wood(g, w, 318, r.run[s.year], s.year);
-    g.fillStyle = '#7b6248';
+    g.fillStyle = '#111111';
     g.fillRect(0, 316, w, 14);
     g.save();
     g.translate(0, 330);
@@ -119,12 +119,12 @@ Study({
       g.stroke();
       below = next;
     });
-    g.fillStyle = '#15181c';
-    g.font = '600 24px "Brygada 1918", sans-serif';
+    g.fillStyle = '#111111';
+    g.font = '600 24px "Familjen Grotesk", sans-serif';
     g.textAlign = 'center';
     for (let y = 0; y <= 60; y += 10) g.fillText(y ? y : 'Now', Math.max(40, Math.min(w - 40, x(y))), h - 22);
     g.lineWidth = 4;
-    g.strokeStyle = '#d8590f';
+    g.strokeStyle = '#e3202b';
     g.beginPath();
     g.moveTo(x(s.year), 16);
     g.lineTo(x(s.year), base);
@@ -134,7 +134,7 @@ Study({
     Years.LAYERS.forEach(([n], i) => {
       const v = r.run[45][i] * H;
       if (v > 26) {
-        g.fillStyle = i === 0 || i === 1 ? '#15181c' : '#fff';
+        g.fillStyle = i === 0 || i === 1 ? '#111111' : '#fff';
         g.fillText(n, x(45), base - run - v / 2 + 8);
       }
       run += v;

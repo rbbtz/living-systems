@@ -1,8 +1,8 @@
 const { Knit } = Models;
 const YARN = {
-  plain: ['#2c7290', '#23607a'],
-  stripes: ['#c8452f', '#fff3df'],
-  check: ['#26304f', '#e9b52f'],
+  plain: ['#1f3fe0', '#1f3fe0'],
+  stripes: ['#1f3fe0', '#ffffff'],
+  check: ['#111111', '#ffd21f'],
 };
 Study({
   title: 'Knit to shape',
@@ -107,7 +107,7 @@ Study({
     el('pre', { text: r.lines.join('\n') }),
   ],
   draw(g, w, h, s, r) {
-    g.fillStyle = '#fff6dc';
+    g.fillStyle = '#ffffff';
     g.fillRect(0, 0, w, h);
     const n = r.plan.length,
       k = Math.min((h - 60) / s.height, (w - 80) / 60),
@@ -130,13 +130,13 @@ Study({
         g.fillRect(x0, y, p.stitches * sw, rh + 0.6);
       }
       if (p.change) {
-        g.fillStyle = p.change > 0 ? '#f2b632' : '#e4572e';
+        g.fillStyle = p.change > 0 ? '#ffd21f' : '#e3202b';
         const m = (Math.abs(p.change) / 2) * sw;
         g.fillRect(x0 - (p.change > 0 ? 0 : 1), y, Math.max(m, 5), rh + 1);
         g.fillRect(x0 + p.stitches * sw - Math.max(m, 5), y, Math.max(m, 5), rh + 1);
       }
       if (sw > 5) {
-        g.strokeStyle = 'rgba(38,48,79,.3)';
+        g.strokeStyle = 'rgba(17,17,17,.3)';
         g.lineWidth = 1;
         g.beginPath();
         for (let a = 0; a < p.stitches; a++) {
@@ -149,7 +149,7 @@ Study({
       }
       g.globalAlpha = 1;
       if (r.now && r.now.row === p.row) {
-        g.strokeStyle = '#26304f';
+        g.strokeStyle = '#111111';
         g.lineWidth = 7;
         g.lineCap = 'round';
         g.beginPath();
@@ -158,7 +158,7 @@ Study({
         g.stroke();
       }
     });
-    g.strokeStyle = '#15181c';
+    g.strokeStyle = '#111111';
     g.lineWidth = 3;
     g.setLineDash([10, 8]);
     for (const side of [-1, 1]) {

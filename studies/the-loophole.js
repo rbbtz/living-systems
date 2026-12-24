@@ -100,7 +100,7 @@ Study({
   draw(g, w, h, s, r) {
     g.fillStyle = '#fff';
     g.fillRect(0, 0, w, h);
-    g.strokeStyle = '#ddd6ee';
+    g.strokeStyle = '#efe9ff';
     g.lineWidth = 2;
     for (let a = 0; a <= 24; a++) {
       g.beginPath();
@@ -126,7 +126,7 @@ Study({
         x = ((i % 24) + 0.5) * c,
         y = (Math.floor(i / 24) + 0.5) * c;
       if (s.later && roll > live) {
-        g.strokeStyle = '#a59a86';
+        g.strokeStyle = '#b9b2cc';
         g.lineWidth = 3;
         g.beginPath();
         g.moveTo(x - 6, y - 6);

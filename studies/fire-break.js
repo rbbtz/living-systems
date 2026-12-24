@@ -4,7 +4,7 @@ const homes = (g, c, wall) => {
     for (let x = 53; x < 60; x += 4) {
       g.fillStyle = wall;
       g.fillRect(x * c, y * c, c * 2.2, c * 2.2);
-      g.fillStyle = '#23303b';
+      g.fillStyle = '#111111';
       g.beginPath();
       g.moveTo(x * c - 5, y * c + 10);
       g.lineTo((x + 1.1) * c, y * c - 14);
@@ -61,21 +61,21 @@ Study({
     draw(g, w, h, s, _r, t) {
       const c = w / 60,
         a = 52 - s.at - s.width;
-      g.fillStyle = 'rgba(34,26,24,.86)';
+      g.fillStyle = 'rgba(17,17,17,.9)';
       g.fillRect(0, 0, w, h);
-      g.fillStyle = '#d9c7a8';
+      g.fillStyle = '#ffffff';
       g.fillRect(a * c, 0, s.width * c, h);
       const n = Math.floor(t * steps.length);
       let lost = false;
       for (let k = 0; k < Math.min(steps.length, n + 1); k++) {
         const age = n - k;
-        g.fillStyle = age < 1 ? '#fff2a8' : age < 3 ? '#ffb02e' : age < 7 ? '#ef5a1c' : '#5a2c1e';
+        g.fillStyle = age < 1 ? '#ffffff' : age < 3 ? '#ffd21f' : age < 7 ? '#e3202b' : '#111111';
         for (const i of steps[k]) {
           if (i % 60 >= 52) lost = true;
           g.fillRect((i % 60) * c, Math.floor(i / 60) * c, c + 1, c + 1);
         }
       }
-      homes(g, c, lost ? '#ff4b1f' : '#fff');
+      homes(g, c, lost ? '#ff5a1f' : '#fff');
     },
   },
   model(s) {
@@ -108,12 +108,14 @@ Study({
     r.hit.forEach((p, i) => {
       const x = i % 60;
       g.fillStyle =
-        x >= a && x < a + s.width ? '#e9dcc4' : `hsl(${95 - 78 * p} ${24 + 66 * p}% ${26 + 28 * p}%)`;
+        x >= a && x < a + s.width
+          ? '#ffffff'
+          : ['#0b8449', '#7ccf6f', '#ffd21f', '#ff8a1f', '#e3202b'][Math.min(4, Math.floor(p * 5))];
       g.fillRect(x * c, Math.floor(i / 60) * c, c + 1, c + 1);
     });
     homes(g, c, '#fff');
   },
   caption:
-    'Bright ground burned in most runs and dark green ground rarely did. The pale strip is the break. Fires start on the left.',
+    'Red ground burned in most runs and dark green ground rarely did. The white strip is the break. Fires start on the left.',
   note: 'A teaching model, not a safety tool. Fire passes from cell to cell by chance, more often downwind, and embers land up to 130 m ahead in severe wind. Each cell is 10 m. Real breaks need slope, fuel and weather data and a fire professional.',
 });

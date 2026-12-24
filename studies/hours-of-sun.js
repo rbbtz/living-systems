@@ -45,9 +45,7 @@ Study({
       t = Math.max(0, Math.min(1, a / 40));
     body.style.setProperty(
       '--bg',
-      a < 0
-        ? '#c9c6dd'
-        : `rgb(${Math.round(250 + 5 * t)},${Math.round(208 + 33 * t)},${Math.round(176 + 17 * t)})`,
+      a < 0 ? '#b9c2ff' : `rgb(255,${Math.round(150 + 72 * t)},${Math.round(96 - 58 * t)})`,
     );
   },
   model(s, was) {
@@ -85,31 +83,26 @@ Study({
     const c = w / 48;
     r.hours.forEach((v, i) => {
       const t = Math.min(1, v / 12);
-      g.fillStyle =
-        v < 3
-          ? `hsl(205 22% ${40 + v * 6}%)`
-          : v < 6
-            ? `hsl(75 28% ${58 + v * 2}%)`
-            : `hsl(46 88% ${58 + t * 20}%)`;
+      g.fillStyle = v < 3 ? '#1f3fe0' : v < 6 ? '#8fd0ff' : t > 0.75 ? '#ffe600' : '#fff48a';
       g.fillRect((i % 48) * c, Math.floor(i / 48) * c, c + 1, c + 1);
     });
     r.b.forEach(([x, y, bw, d, t]) => {
-      g.fillStyle = '#23272c';
+      g.fillStyle = '#111111';
       g.fillRect(x * c, y * c, bw * c, d * c);
       g.fillStyle = '#fff';
-      g.font = '600 26px "Outfit", sans-serif';
+      g.font = '600 26px "Familjen Grotesk", sans-serif';
       g.textAlign = 'center';
       g.fillText(`${Math.round(t)} m`, (x + bw / 2) * c, (y + d / 2) * c + 9);
     });
-    g.fillStyle = '#15181c';
-    g.font = '700 26px "Outfit", sans-serif';
+    g.fillStyle = '#111111';
+    g.font = '700 26px "Familjen Grotesk", sans-serif';
     g.textAlign = 'right';
     g.fillText('North', w - 16, 34);
     r.b.forEach((q) => {
       const p = Sun.shadow(q, Number(s.day), s.hour);
       if (!p) return;
       g.save();
-      g.fillStyle = 'rgba(42,36,56,.34)';
+      g.fillStyle = 'rgba(17,17,17,.42)';
       g.beginPath();
       p.forEach(([x, y], k) => g[k ? 'lineTo' : 'moveTo'](x * c, y * c));
       g.closePath();
@@ -118,7 +111,7 @@ Study({
       g.restore();
     });
     r.b.forEach(([x, y, bw, d, t]) => {
-      g.fillStyle = '#2a2438';
+      g.fillStyle = '#111111';
       g.fillRect(x * c, y * c, bw * c, d * c);
       g.fillStyle = '#fff';
       g.textAlign = 'center';
@@ -128,8 +121,8 @@ Study({
     if (sun.altitude > 0) {
       const a = (sun.azimuth * Math.PI) / 180,
         R = Math.min(w, h) * 0.46;
-      g.fillStyle = '#ffb400';
-      g.strokeStyle = '#2a2438';
+      g.fillStyle = '#e3202b';
+      g.strokeStyle = '#111111';
       g.lineWidth = 3;
       g.beginPath();
       g.arc(w / 2 + Math.sin(a) * R * 1.42, h / 2 - Math.cos(a) * R, 24, 0, 7);
@@ -138,6 +131,6 @@ Study({
     }
   },
   caption:
-    'Yellow is full sun, green is part shade and blue is shade. North is at the top, so buildings at the bottom cast shade upward. The dark shape is the shadow at the time you picked.',
+    'Yellow is full sun, light blue is part shade and dark blue is shade. North is at the top, so buildings at the bottom cast shade upward. The dark shape is the shadow at the time you picked.',
   note: 'Sun position is calculated for Brooklyn, at 40.66 degrees north, every 15 minutes. Times are solar time, so noon is when the sun is highest. It assumes clear sky and flat ground, and it leaves out trees. Six hours is the usual gardening definition of full sun.',
 });
