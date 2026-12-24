@@ -272,7 +272,8 @@
       );
     }
     let halt = null;
-    function restart() {
+    // The first drawing happens before the page is shown, so the headline never pushes the layout down.
+    function restart(first) {
       stop();
       clearTimeout(timer);
       if (halt) halt();
@@ -281,7 +282,8 @@
         res = undefined;
         update();
         loop();
-      } else timer = setTimeout(() => update(), 15);
+      } else if (first) update();
+      else timer = setTimeout(() => update(), 15);
     }
     // A page can hand its steps to a background worker. If the browser blocks workers, the steps run here.
     function loop() {
@@ -441,7 +443,7 @@
       ),
     );
     controls();
-    restart();
+    restart(true);
     if (document.fonts)
       document.fonts.ready.then(() => {
         if (res) paint();

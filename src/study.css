@@ -1,3 +1,28 @@
+/* Arial sized to match each web font, so the page does not move when the font arrives. */
+@font-face {
+  font-family: "Sofia Sans Condensed Backup";
+  src: local("Arial"), local("Liberation Sans"), local("Roboto");
+  font-weight: 400;
+  size-adjust: 74.6%;
+}
+@font-face {
+  font-family: "Sofia Sans Condensed Backup";
+  src: local("Arial Bold"), local("Liberation Sans Bold"), local("Roboto Bold");
+  font-weight: 700;
+  size-adjust: 73.1%;
+}
+@font-face {
+  font-family: "Alegreya Sans Backup";
+  src: local("Arial"), local("Liberation Sans"), local("Roboto");
+  font-weight: 400;
+  size-adjust: 85.6%;
+}
+@font-face {
+  font-family: "Alegreya Sans Backup";
+  src: local("Arial Bold"), local("Liberation Sans Bold"), local("Roboto Bold");
+  font-weight: 700;
+  size-adjust: 81.5%;
+}
 :root {
   --ink: #15181c;
   --soft: #535a63;
@@ -281,7 +306,7 @@ body.water {
   --key: #145c96;
   --line: #b9c9b4;
   --panel: #fff;
-  --font: "Alegreya Sans";
+  --font: "Alegreya Sans", "Alegreya Sans Backup";
 }
 body.highway {
   --bg: #1a6b43;
@@ -304,7 +329,7 @@ body.ember {
   --line: #5b4137;
   --panel: #32251f;
   --mark: #ffd23c;
-  --font: "Sofia Sans Condensed";
+  --font: "Sofia Sans Condensed", "Sofia Sans Condensed Backup";
 }
 body.xray {
   --bg: #0c1a26;
@@ -464,7 +489,7 @@ body.home {
   --bg: #fff;
   --ink: #17251c;
   --soft: #4e5d53;
-  --font: "Alegreya Sans";
+  --font: "Alegreya Sans", "Alegreya Sans Backup";
   --key: #1f5f45;
   font-size: 19px;
 }
@@ -545,7 +570,7 @@ body.home {
   --key: #145c96;
   --line: #b9c9b4;
   --panel: #fff;
-  --font: "Alegreya Sans";
+  --font: "Alegreya Sans", "Alegreya Sans Backup";
 }
 .grid .highway {
   --bg: #1a6b43;
@@ -568,7 +593,7 @@ body.home {
   --line: #5b4137;
   --panel: #32251f;
   --mark: #ffd23c;
-  --font: "Sofia Sans Condensed";
+  --font: "Sofia Sans Condensed", "Sofia Sans Condensed Backup";
 }
 .grid .xray {
   --bg: #0c1a26;
